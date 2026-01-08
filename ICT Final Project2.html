@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pharmacy</title>
+<style>
+body{font-family:Arial;
+text-align:center;}
+input,button{padding:5px;margin:5px;}
+button{background:blue;color:white;border:none;}
+</style>
+</head>
+
+<body>
+
+<div id="loginBox">
+    <h3>Login</h3>
+    <input id="user" placeholder="Username">
+    <input id="pass" placeholder="Password">
+    <br>
+    <button onclick="login()">Login</button>
+</div>
+
+<div id="app" style="display:none;">
+    <h3>Pharmacy</h3>
+    <input id="med" placeholder="Medicine">
+    <input id="qty" placeholder="Qty">
+    <br>
+    <button onclick="add()">Add</button>
+    <button onclick="logout()">Logout</button>
+    <ul id="list"></ul>
+</div>
+
+<script>
+function login(){
+    if(user.value=="admin" && pass.value=="123"){
+        loginBox.style.display="none";
+        app.style.display="block";
+    } else {
+        alert("Wrong username or password");
+    }
+}
+
+function logout(){
+    app.style.display="none";
+    loginBox.style.display="block";
+}
+
+function add(){
+    list.innerHTML += "<li>"+med.value+" - "+qty.value+"</li>";
+    med.value=""; qty.value="";
+}
+</script>
+
+</body>
+</html>
